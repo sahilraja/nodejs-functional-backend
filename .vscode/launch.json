@@ -1,0 +1,88 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    // ─────────────────────────────────────────────────────────────────────────
+    // 1. Launch: run ts-node directly from VS Code (no pre-build needed)
+    //    Breakpoints work in .ts source files immediately.
+    // ─────────────────────────────────────────────────────────────────────────
+    {
+      "name": "🚀 Launch (ts-node, port 4020)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--require",
+        "ts-node/register",
+        "--inspect=9229"
+      ],
+      "args": ["${workspaceFolder}/src/index.ts"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PORT": "4020",
+        "NODE_ENV": "development",
+        "TS_NODE_PROJECT": "${workspaceFolder}/tsconfig.json"
+      },
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ],
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "preLaunchTask": "npm: install",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 2. Launch: build first, then run compiled JS (production-like)
+    //    Run `npm run build` before using this config.
+    // ─────────────────────────────────────────────────────────────────────────
+    {
+      "name": "🏗️  Launch (compiled JS, port 4020)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/dist/index.js",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PORT": "4020",
+        "NODE_ENV": "development"
+      },
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ],
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "preLaunchTask": "install-and-build",
+      "console": "integratedTerminal"
+    },
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // 3. Attach: connect debugger to a server already started via terminal
+    //    Run `npm run dev` or `npm start` first, then attach here.
+    //    Works with:  npm run dev          → --inspect=9229
+    //                 npm run dev:watch    → --inspect=9229
+    //                 npm start (dist)     → --inspect=9229
+    // ─────────────────────────────────────────────────────────────────────────
+    {
+      "name": "🔌 Attach to running server (port 9229)",
+      "type": "node",
+      "request": "attach",
+      "port": 9229,
+      "address": "localhost",
+      "restart": true,
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ],
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+      "localRoot": "${workspaceFolder}",
+      "remoteRoot": "${workspaceFolder}"
+    }
+  ]
+}

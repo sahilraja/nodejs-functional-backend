@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "install",
+      "label": "npm: install",
+      "detail": "Install all dependencies",
+      "problemMatcher": []
+    },
+    {
+      "label": "install-and-build",
+      "dependsOrder": "sequence",
+      "dependsOn": ["npm: install", "npm: build"],
+      "problemMatcher": []
+    }
+  ]
+}
